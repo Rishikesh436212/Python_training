@@ -9,13 +9,15 @@ import pandas as pd
 con = sqltor.connect(
     host="localhost",
     user="root",
-    password="rishikesh@12345"
+    password="rishikesh@12345",
+    database="dummy",
+    port=3306
 )
 cur = con.cursor(buffered=True)
 
 def setup_db():
-    cur.execute("CREATE DATABASE IF NOT EXISTS hello")
-    cur.execute("USE hello")
+    cur.execute("CREATE DATABASE IF NOT EXISTS dummy")
+    cur.execute("USE dummy")
     # Patients table
     cur.execute("""
         CREATE TABLE IF NOT EXISTS appt (
